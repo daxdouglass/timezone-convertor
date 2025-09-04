@@ -44,6 +44,12 @@ def get_major_timezones():
     ]
     return major_timezones
 
+def get_display_name(tz_name):
+    names = {
+        'Asia/Kolkata': 'India',
+    }
+    return names.get(tz_name, tz_name)
+
 def display_timezone_conversions():
     """Display current time in various timezones compared to local time"""
     
@@ -56,8 +62,8 @@ def display_timezone_conversions():
     print("=" * 60)
     print("TIMEZONE CONVERTER")
     print("=" * 60)
-    print(f"Your local time: {local_now.strftime('%Y-%m-%d %H:%M:%S %Z')}")
-    print(f"UTC time: {utc_now.strftime('%Y-%m-%d %H:%M:%S %Z')}")
+    print(f"Your local time: {local_now.strftime('%Y-%m-%d %I:%M:%S %p %Z')}")
+    print(f"UTC time: {utc_now.strftime('%Y-%m-%d %I:%M:%S %p %Z')}")
     print("=" * 60)
     print()
     
@@ -88,10 +94,10 @@ def display_timezone_conversions():
             offset_diff = tz_offset_hours - local_offset_hours
             offset_str = f"{offset_diff:+.0f}h" if offset_diff != 0 else "0h"
             
-            print(f"{tz_name:<25} {tz_time.strftime('%Y-%m-%d %H:%M:%S'):<25} {offset_str:<10}")
+            print(f"{get_display_name(tz_name):<25} {tz_time.strftime('%Y-%m-%d %I:%M:%S %p'):<25} {offset_str:<10}")
             
         except Exception as e:
-            print(f"{tz_name:<25} {'Error loading timezone':<25} {'N/A':<10}")
+            print(f"{get_display_name(tz_name):<25} {'Error loading timezone':<25} {'N/A':<10}")
 
 def search_timezones(search_term):
     """Search for timezones containing the search term"""
@@ -121,9 +127,9 @@ def search_timezones(search_term):
     for tz_name in sorted(matching_timezones):
         try:
             tz_time = utc_now.astimezone(ZoneInfo(tz_name))
-            print(f"{tz_name:<30} {tz_time.strftime('%H:%M:%S')}")
+            print(f"{get_display_name(tz_name):<30} {tz_time.strftime('%I:%M:%S %p')}")
         except:
-            print(f"{tz_name:<30} {'Error'}")
+            print(f"{get_display_name(tz_name):<30} {'Error'}")
 
 def main():
     """Main function to run the timezone converter"""
